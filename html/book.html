@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-container" style="display: flex; align-items: center; justify-content: center;">
+    <div class="form-container">
+        <h2>Book Room {{ room_no }}</h2>
+        <form method="POST" action="{{ url_for('book', room_no=room_no) }}">
+            <div class="form-group">
+                <label>Contact Number (must match your registered number)</label>
+                <input type="text" name="contact" required placeholder="Enter your contact number">
+            </div>
+            <div class="form-group">
+                <label>Check-In Date</label>
+                <input type="date" name="checkin" required>
+            </div>
+            <div class="form-group">
+                <label>Check-Out Date</label>
+                <input type="date" name="checkout" required>
+            </div>
+            <div class="form-group">
+                <label>Meal Plan</label>
+                <select name="meal" required>
+                    <option value="None">None</option>
+                    <option value="Breakfast">Breakfast Included</option>
+                    <option value="Lunch">Breakfast & Lunch</option>
+                    <option value="All Inclusive">All Inclusive</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Number of Days</label>
+                <input type="number" name="noofdays" min="1" required placeholder="How many days?">
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

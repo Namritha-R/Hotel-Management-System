@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-container">
+    <div class="rooms-header">
+        <h2>Our Luxurious Rooms</h2>
+        <p style="color: var(--text-muted);">Find the perfect space for your stay.</p>
+    </div>
+    
+    <div class="rooms-grid">
+        {% for room in rooms %}
+        <div class="room-card">
+            <div class="room-img" style="background-image: url('{{ url_for('static', filename='images/resort.jpg') }}');"></div>
+            <div class="room-info">
+                <h3>{{ room.RoomType }} Room</h3>
+                <div class="room-details">
+                    <span>Floor: {{ room.Floor }}</span>
+                    <span>Room No: {{ room.RoomNo }}</span>
+                </div>
+                <p style="color: #ccc; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    Enjoy premium amenities, stunning views, and unparalleled comfort in our carefully designed spaces.
+                </p>
+                <a href="{{ url_for('book', room_no=room.RoomNo) }}" class="btn btn-primary" style="width: 100%; text-align: center;">Book Now</a>
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center; grid-column: 1 / -1; padding: 3rem;">
+            <h3>No rooms available right now.</h3>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

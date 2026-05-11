@@ -1,0 +1,27 @@
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database
+# Uncomment the line below if you want to ignore the local database
+# python/hotel.db
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-container" style="padding: 120px 5%;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2 style="color: #8B0000; font-size: 2.5rem;">Admin Dashboard</h2>
+        <p style="color: var(--text-muted);">Manage bookings and guest requests.</p>
+    </div>
+
+    <div style="background-color: var(--bg-card); border-radius: 8px; border: 1px solid rgba(194, 142, 92, 0.2); padding: 2rem; overflow-x: auto;">
+        <h3 style="margin-bottom: 1.5rem; color: var(--text-main);">All Bookings</h3>
+        
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid rgba(194, 142, 92, 0.3);">
+                    <th style="padding: 1rem;">ID</th>
+                    <th style="padding: 1rem;">User</th>
+                    <th style="padding: 1rem;">Room</th>
+                    <th style="padding: 1rem;">Dates</th>
+                    <th style="padding: 1rem;">Total Cost</th>
+                    <th style="padding: 1rem;">Status</th>
+                    <th style="padding: 1rem;">Bill Requested</th>
+                    <th style="padding: 1rem;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr style="border-bottom: 1px solid rgba(194, 142, 92, 0.1);">
+                    <td style="padding: 1rem;">#{{ b.id }}</td>
+                    <td style="padding: 1rem;">{{ b.UserName }}<br><small style="color: var(--text-muted);">{{ b.Contact }}</small></td>
+                    <td style="padding: 1rem;">{{ b.RoomType }} ({{ b.RoomAvailable }})</td>
+                    <td style="padding: 1rem;">{{ b.CheckIn }} to {{ b.CheckOut }}</td>
+                    <td style="padding: 1rem;">Rs. {{ "%.2f"|format(b.TotalCost) }}</td>
+                    <td style="padding: 1rem;"><strong>{{ b.Status }}</strong></td>
+                    <td style="padding: 1rem;">
+                        {% if b.BillRequested %}
+                        <span style="color: #8B0000; font-weight: bold;">Yes</span>
+                        {% else %}
+                        No
+                        {% endif %}
+                    </td>
+                    <td style="padding: 1rem;">
+                        {% if b.Status == 'Pending' %}
+                        <form method="POST" action="{{ url_for('admin_action', action='approve', id=b.id) }}" style="display:inline;">
+                            <button type="submit" class="btn" style="background-color: #2e7d32; color: white; padding: 0.4rem; font-size: 0.8rem;">Approve</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('admin_action', action='reject', id=b.id) }}" style="display:inline;">
+                            <button type="submit" class="btn" style="background-color: #c62828; color: white; padding: 0.4rem; font-size: 0.8rem;">Reject</button>
+                        </form>
+                        {% elif b.Status == 'Approved' %}
+                            {% if b.BillRequested %}
+                            <form method="POST" action="{{ url_for('admin_action', action='checkout', id=b.id) }}" style="display:inline;">
+                                <button type="submit" class="btn" style="background-color: var(--primary); color: white; padding: 0.4rem; font-size: 0.8rem;">Generate Bill & Checkout</button>
+                            </form>
+                            {% else %}
+                            <span style="color: var(--text-muted); font-size: 0.9rem;">Waiting for checkout</span>
+                            {% endif %}
+                        {% else %}
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Completed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" style="padding: 2rem; text-align: center; color: var(--text-muted);">No bookings found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-container" style="padding: 120px 5%;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); font-size: 2.5rem;">Guest Portal</h2>
+        <a href="{{ url_for('rooms') }}" class="btn btn-primary">Book New Room</a>
+    </div>
+
+    <div style="background-color: var(--bg-card); border-radius: 8px; border: 1px solid rgba(194, 142, 92, 0.2); padding: 2rem; overflow-x: auto;">
+        <h3 style="margin-bottom: 1.5rem; color: var(--primary-dark);">Your Bookings</h3>
+        
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid rgba(194, 142, 92, 0.3);">
+                    <th style="padding: 1rem;">Booking ID</th>
+                    <th style="padding: 1rem;">Room Type</th>
+                    <th style="padding: 1rem;">Check-In</th>
+                    <th style="padding: 1rem;">Check-Out</th>
+                    <th style="padding: 1rem;">Total Cost</th>
+                    <th style="padding: 1rem;">Status</th>
+                    <th style="padding: 1rem;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr style="border-bottom: 1px solid rgba(194, 142, 92, 0.1);">
+                    <td style="padding: 1rem;">#{{ b.id }}</td>
+                    <td style="padding: 1rem;">{{ b.RoomType }} ({{ b.RoomAvailable }})</td>
+                    <td style="padding: 1rem;">{{ b.CheckIn }}</td>
+                    <td style="padding: 1rem;">{{ b.CheckOut }}</td>
+                    <td style="padding: 1rem;">Rs. {{ "%.2f"|format(b.TotalCost) }}</td>
+                    <td style="padding: 1rem;">
+                        <span style="padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.9rem;
+                            {% if b.Status == 'Approved' %}background-color: #2e7d32; color: white;
+                            {% elif b.Status == 'Pending' %}background-color: #f57c00; color: white;
+                            {% elif b.Status == 'Rejected' %}background-color: #c62828; color: white;
+                            {% else %}background-color: #455a64; color: white;{% endif %}
+                        ">
+                            {{ b.Status }}
+                        </span>
+                    </td>
+                    <td style="padding: 1rem;">
+                        {% if b.Status == 'Approved' and not b.BillRequested %}
+                        <form method="POST" action="{{ url_for('request_bill', id=b.id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-primary" style="padding: 0.4rem 1rem; font-size: 0.9rem;">Request Bill</button>
+                        </form>
+                        {% elif b.BillRequested %}
+                        <span style="color: var(--primary);">Bill Requested</span>
+                        {% else %}
+                        <span style="color: var(--text-muted);">N/A</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" style="padding: 2rem; text-align: center; color: var(--text-muted);">No bookings found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
